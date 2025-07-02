@@ -1,0 +1,207 @@
+/* src/components/AvailableHostels/AvailableHostels.css */
+
+.available-hostels-section {
+    padding-top: 3rem;
+    padding-bottom: 5rem;
+}
+
+.available-hostels-title {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 3rem;
+}
+
+.hostels-list-container {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem; 
+}
+
+.hostel-row-link {
+    text-decoration: none;
+    color: inherit; 
+    display: block; 
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border-radius: 12px;
+}
+
+.hostel-row-link:hover {
+    transform: translateY(-5px); 
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+.hostel-row {
+    display: flex;
+    gap: 1.5rem;
+    background-color: var(--text-white);
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    border: 1px solid var(--border-color);
+}
+
+.hostel-row-image {
+    width: 250px;
+    height: auto;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.hostel-row-details {
+    flex-grow: 1;
+}
+
+.details-top h4 {
+    font-size: 1.5rem;
+    margin-bottom: 0.25rem;
+}
+.details-top .location {
+    color: #777;
+    font-size: 0.9rem;
+}
+
+.details-middle {
+    display: flex;
+    gap: 1.5rem;
+    margin: 1rem 0;
+}
+
+.info-chip {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #555;
+}
+.info-chip svg {
+    color: var(--primary-button-blue);
+}
+
+.amenities-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-size: 0.9rem;
+    color: #333;
+    align-items: center;
+    margin: 1rem 0;
+}
+.amenities-list span {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+.amenities-list svg {
+    color: #28a745; 
+    width: 16px;
+    height: 16px;
+}
+.amenities-list a {
+    color: var(--primary-button-blue);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.details-bottom {
+    font-size: 0.8rem;
+    color: #999;
+}
+
+.hostel-row-actions {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-end;
+    width: 220px;
+    text-align: right;
+}
+
+.actions-top {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.action-icons button {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: #777;
+    margin-left: 0.5rem;
+}
+
+/* --- THIS IS THE NEW PART FOR THE FAVORITE BUTTON --- */
+.favorite-btn {
+    transition: color 0.2s ease;
+}
+
+.favorite-btn.favorited {
+    color: #e74c3c; /* A nice red color for the favorited heart */
+}
+
+.favorite-btn:hover {
+    color: #c0392b; /* A darker red on hover */
+}
+/* --- END OF NEW PART --- */
+
+.action-icons svg {
+    width: 22px;
+    height: 22px;
+}
+
+.action-rating span {
+    font-weight: normal;
+    font-size: 0.9rem;
+    color: #777;
+}
+
+.actions-bottom {
+    width: 100%;
+}
+
+.action-price {
+    margin-bottom: 0.5rem;
+}
+
+.action-price strong {
+    font-size: 1.8rem;
+    color: var(--primary-dark-blue);
+}
+.action-price span {
+    display: block;
+    font-size: 0.8rem;
+    color: #777;
+}
+
+.view-detail-btn {
+    width: 100%;
+    padding: 0.8rem;
+    background-color: var(--primary-button-blue);
+    color: var(--text-white);
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.load-more-container {
+    text-align: center;
+    margin-top: 3rem;
+}
+
+.load-more-btn {
+    background-color: var(--primary-dark-blue);
+    color: var(--text-white);
+    border: none;
+    padding: 1rem 2.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.load-more-btn:hover {
+    background-color: #1a3a5a;
+}

@@ -1,0 +1,130 @@
+
+.hostel-details-page {
+    padding: 3rem 1rem;
+}
+
+/* --- Image Gallery --- */
+.gallery-section {
+    margin-bottom: 3rem;
+}
+
+.main-image-container img {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.thumbnail-container {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.thumbnail-container img {
+    width: 100px;
+    height: 75px;
+    object-fit: cover;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: border-color 0.3s ease;
+}
+
+.thumbnail-container img:hover {
+    border-color: var(--primary-button-blue);
+}
+
+.thumbnail-container img.active {
+    border-color: var(--primary-button-blue);
+    box-shadow: 0 0 10px rgba(0, 123, 255, 0.5);
+}
+
+/* --- Main Content Area --- */
+.main-content-section {
+    display: flex;
+    gap: 3rem;
+}
+
+/* Left Column */
+.details-column {
+    flex: 2; /* Takes up 2/3 of the space */
+}
+
+.details-column h2 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.location-info {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--light-text-color);
+    margin-bottom: 0.5rem;
+}
+
+.rating-info {
+    font-weight: 600;
+    margin-bottom: 2rem;
+}
+
+.details-section {
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--border-color);
+}
+
+.details-section h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.amenities-list-details {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.8rem;
+}
+
+/* Right Column */
+.booking-column {
+    flex: 1; /* Takes up 1/3 of the space */
+}
+
+.booking-card {
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    position: sticky; /* Makes it stick on the screen when scrolling */
+    top: 100px;
+}
+
+.booking-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.price-display strong {
+    font-size: 2rem;
+}
+
+.book-now-btn {
+    width: 100%;
+    padding: 1rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    background-color: var(--primary-button-blue);
+    color: var(--text-white);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin: 1.5rem 0;
+}
+
+.card-footer {
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--light-text-color);
+}

@@ -1,0 +1,56 @@
+.dashboard-layout {
+    display: flex;
+    min-height: 100vh; /* Make the layout at least the full height of the screen */
+}
+
+/* --- Sidebar (Left) --- */
+.dashboard-sidebar {
+    flex: 0 0 260px; /* Fixed width for the sidebar */
+    background-color: var(--primary-dark-blue);
+    color: var(--text-white);
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-header {
+    padding: 1.5rem;
+    border-bottom: 1px solid #1a3a5a; /* A slightly lighter blue for the border */
+    text-align: center;
+}
+
+.sidebar-header h3 {
+    font-size: 1.5rem;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem 0;
+}
+
+.sidebar-nav a {
+    color: #a9b3c1; /* Light grey text */
+    text-decoration: none;
+    padding: 1rem 1.5rem;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    border-left: 3px solid transparent; /* For the active indicator */
+}
+
+.sidebar-nav a:hover {
+    background-color: #1a3a5a;
+    color: var(--text-white);
+}
+
+/* We will need to add a class for the active link later */
+.sidebar-nav a.active {
+    background-color: #1a3a5a;
+    color: var(--text-white);
+    border-left: 3px solid var(--primary-button-blue);
+}
+
+/* --- Main Content Area (Right) --- */
+.dashboard-content {
+    flex: 1; /* Takes up all the remaining space */
+    padding: 2rem 3rem;
+    background-color: var(--background-grey);
+}
