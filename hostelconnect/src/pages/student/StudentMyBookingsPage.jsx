@@ -25,6 +25,7 @@ const StudentMyBookingsPage = () => {
                     <thead>
                         <tr>
                             <th>Hostel Name</th>
+                            <th>Phone Number</th>
                             <th>Request Date</th>
                             <th>Status</th>
                         </tr>
@@ -34,6 +35,8 @@ const StudentMyBookingsPage = () => {
                             myBookings.map(booking => (
                                 <tr key={booking.id}>
                                     <td>{booking.hostelName}</td>
+                                    <td>{booking.phone}</td>
+
                                     <td>{booking.date}</td>
                                     <td>
                                         <span className={`status-badge status-${booking.status.toLowerCase()}`}>

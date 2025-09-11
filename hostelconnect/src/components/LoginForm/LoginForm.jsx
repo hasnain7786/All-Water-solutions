@@ -4,6 +4,8 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 // We continue to reuse the same CSS file from the signup form.
 import '../SignupForm/SignupForm.css'; 
+import hostellogo from '../../assets/images/logo hostel black 1.png'
+
 
 const LoginForm = () => {
     const [email, setEmail] = useState('');
@@ -31,15 +33,18 @@ const LoginForm = () => {
             navigate('/owner/dashboard/overview');
         } else if (userType === 'admin') {
             // If the user is an owner, go to their dashboard
-            navigate('/admin/dashboard/manage-hostels');
+            navigate('/admin/dashboard/overview');
         }
     };
 
     return (
         <div className="auth-form-container">
             <div className="auth-form">
-                <h2>Login to Your Account</h2>
-                <p>Welcome back! Please enter your details.</p>
+                <div className="hostellogo">
+                <img  src={hostellogo} alt="" />
+                </div>
+                
+             
 
                 <form onSubmit={handleSubmit}>
                     <div className="form-group">
@@ -48,7 +53,7 @@ const LoginForm = () => {
                     </div>
                     <div className="form-group">
                         <label htmlFor="password">Password</label>
-                        <input type="password" id="password" placeholder="Enter your password" value={password} onChange={(e) => setPassword(e.target.value)} required />
+                        <input type="password" id="password" placeholder="**********" value={password} onChange={(e) => setPassword(e.target.value)} required />
                     </div>
                     
                     <div className="form-group">

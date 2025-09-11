@@ -40,15 +40,24 @@
 }
 
 /* Updated styles for input AND the new select */
-.form-group input,
+.form-group input{
+     width: 100%;
+    padding: 1rem;
+    border: 1.5px solid red;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-family: 'Poppins', sans-serif; 
+    background-color: #f8f9fa;
+    color: var(--text-dark);
+}
 .form-group select {
     width: 100%;
     padding: 1rem;
     border: 1px solid var(--border-color);
-    border-radius: 8px;
+    border-radius: 10px;
     font-size: 1rem;
-    font-family: 'Poppins', sans-serif; /* Ensures select has the right font */
-    background-color: #f8f9fa; /* Light grey background for the select */
+    font-family: 'Poppins', sans-serif; 
+    background-color: #f8f9fa;
     color: var(--text-dark);
 }
 
@@ -66,9 +75,9 @@
 .auth-button {
     width: 100%;
     padding: 1rem;
-    font-size: 1.1rem;
+    font-size: 25px;
     font-weight: 600;
-    background-color: var(--primary-button-blue);
+    background-color: #003580;
     color: var(--text-white);
     border: none;
     border-radius: 8px;
@@ -106,4 +115,40 @@
 .form-options a {
     color: var(--primary-button-blue);
     text-decoration: none;
+}
+
+
+.hostellogo{
+
+    display: flex;
+ justify-content: center;
+ align-items: center;
+margin-bottom: 50px;
+ 
+}
+.gender-selection {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  font-family: sans-serif;
+}
+
+.gender-selection > label:first-child {
+  font-weight: 500;
+}
+
+.gender-selection label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 500;
+  cursor: pointer;
+  font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.gender-selection input[type="radio"] {
+  width: 20px;
+  height: 20px;
+  accent-color: black; /* Modern browsers */
 }

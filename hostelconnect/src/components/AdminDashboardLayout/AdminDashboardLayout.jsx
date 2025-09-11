@@ -14,9 +14,14 @@ const AdminDashboardLayout = () => {
                 </div>
                 <nav className="sidebar-nav">
                     {/* These are the links specific to the Admin, as per your documents */}
+                    <Link to="/admin/dashboard/overview">Dashboard</Link>
                     <Link to="/admin/dashboard/manage-users">Manage Users</Link>
                     <Link to="/admin/dashboard/manage-hostels">Manage Hostels</Link>
-                    <Link to="/">Home</Link>
+                    <Link to="/">Back to Home</Link>
+
+
+
+                    
                 </nav>
             </aside>
 

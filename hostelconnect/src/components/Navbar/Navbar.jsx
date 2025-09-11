@@ -1,8 +1,15 @@
-/* src/components/Navbar/Navbar.jsx */
+
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import './Navbar.css';
+import logo from '../../assets/images/MAIN LOGO.png';
+import home_logo from '../../assets/images/Vector.png';
+import notification_logo from '../../assets/images/Group.png';
+import booking_logo from '../../assets/images/Vector (1).png';
+import filter_logo from '../../assets/images/Vector (2).png'
+import userlogo from '../../assets/images/Vector (3).png'
+
 
 const Navbar = () => {
     const [isDropdownOpen, setIsDropdownOpen] = useState(false);
@@ -35,29 +42,26 @@ const Navbar = () => {
 
     return (
         <header className="main-header">
-            <div className="top-bar container">
-                <Link to="/" className="logo-container">H</Link>
+            <div className="top-bar">
+                <Link to="/" className='logo-container' ><img src={logo} alt="" /></Link>
                 <nav className="main-nav">
                     <Link to="/" className="nav-link">
-                        <span className="nav-icon">🏠</span> Home
+                        <img className="nav-icon" src={home_logo} alt="" /> Home
                     </Link>
-                    
-                    {/* --- THIS IS THE NEW LOGIC --- */}
-                    {/* Only show these links if a student is logged in */}
+
                     {currentUser && currentUser.role === 'student' && (
                         <>
                             <Link to="/notifications" className="nav-link">
-                                <span className="nav-icon">🔔</span> Notification
+                               <img className="nav-icon" src={notification_logo} alt="" /> Notification
                             </Link>
-                            {/* This link should point to the student's dashboard */}
+
                             <Link to="/student/dashboard/my-bookings" className="nav-link">
-                                <span className="nav-icon">🧾</span> My Bookings
+                                <img className="nav-icon" src={booking_logo} alt="" /> My Bookings
                             </Link>
                         </>
                     )}
                 </nav>
                 <div className="action-buttons">
-                    {/* Only show "List Your Hostel" if not logged in as a student */}
                     {(!currentUser || currentUser.role !== 'student') && (
                          <Link to="/list-your-hostel" className="list-hostel-btn">List Your Hostel</Link>
                     )}
@@ -74,8 +78,8 @@ const Navbar = () => {
                                     </>
                                 ) : (
                                     <>
-                                        <Link to="/login" onClick={() => setIsDropdownOpen(false)}>Login</Link>
-                                        <Link to="/signup" onClick={() => setIsDropdownOpen(false)}>Sign Up</Link>
+                                        <Link to="/login" onClick={() => setIsDropdownOpen(false)}> <img className='userlogoclass' src={userlogo} alt="" />   Login</Link>
+                                        <Link to="/signup" onClick={() => setIsDropdownOpen(false)}> <img className='userlogoclass' src={userlogo} alt="" />  Sign Up</Link>
                                     </>
                                 )}
                             </div>
@@ -83,12 +87,12 @@ const Navbar = () => {
                     </div>
                 </div>
             </div>
-            <div className="bottom-bar container">
+            <div className="bottom-bar ">
                 <div className="search-container">
                     <div className="search-field"><span className="search-icon">📍</span><input type="text" placeholder="Search City" /></div>
                     <div className="search-field"><span className="search-icon">🏨</span><input type="text" placeholder="Search Hostel" /></div>
-                    <Link to="/search" className="filter-btn-link"><button className="filter-btn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 4H21V6H3V4ZM5 11H19V13H5V11ZM8 18H16V20H8V18Z" fill="#0A2540"/></svg></button></Link>
                 </div>
+                <Link to="/search" className="filter-btn-link"><button className="filter-btn"> <img className="nav-icon2" src={filter_logo} alt="" /> </button></Link>
             </div>
         </header>
     );

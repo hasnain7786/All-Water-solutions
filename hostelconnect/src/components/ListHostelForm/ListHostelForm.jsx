@@ -7,6 +7,7 @@ const ListHostelForm = () => {
     const [hostelName, setHostelName] = useState('');
     const [hostelAddress, setHostelAddress] = useState('');
     const [hostelDescription, setHostelDescription] = useState('');
+    const [hostelphone, setHostelphone] = useState('');
     
     // This is a more advanced state for the checkboxes
     const [amenities, setAmenities] = useState({
@@ -72,6 +73,16 @@ const ListHostelForm = () => {
                                 placeholder="e.g., Street 4, I-8, Islamabad"
                                 value={hostelAddress}
                                 onChange={(e) => setHostelAddress(e.target.value)}
+                            />
+                        </div>
+                         <div className="form-group">
+                            <label htmlFor="hostelPhone">Owner Phone Number</label>
+                            <input 
+                                type="text" 
+                                id="hostelPhone" 
+                                placeholder="e.g., +894 48558762384"
+                                value={hostelphone}
+                                onChange={(e) => setHostelphone(e.target.value)}
                             />
                         </div>
                         <div className="form-group">

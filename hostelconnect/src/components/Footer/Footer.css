@@ -1,14 +1,13 @@
 .footer-section {
   background-color: var(--primary-dark-blue);
-  color: var(--text-light-grey); /* A light grey color for the text */
+  color: var(--text-light-grey); 
   padding: 2rem 0;
-  margin-top: 1rem; /* Space above the footer */
+  margin-top: 1rem; 
 }
-
 .footer-container {
   display: flex;
   justify-content: space-between;
-  align-items: center; /* Vertically align items */
+  align-items: center; 
   margin-bottom: 2.5rem;
 }
 
@@ -36,11 +35,11 @@
 
 .footer-social a {
   color: var(--text-white);
-  font-size: 1.5rem; /* Makes the icons bigger */
+  font-size: 1.5rem;
 }
 
 .footer-bottom {
-  border-top: 1px solid var(--border-color); /* #bababa */
+  border-top: 1px solid var(--border-color); 
   text-align: center;
   padding: 1rem 0;
   font-size: 0.85rem;

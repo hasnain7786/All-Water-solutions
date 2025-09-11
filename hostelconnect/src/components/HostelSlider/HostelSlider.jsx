@@ -1,9 +1,9 @@
-/* src/components/HostelSlider/HostelSlider.jsx */
+
 import React, { useState, useRef } from 'react';
 import './HostelSlider.css';
 
 const HostelSlider = () => {
-    // This state remembers the current position of the slider
+
     const [currentIndex, setCurrentIndex] = useState(0);
 
     const hostels = [
@@ -16,7 +16,7 @@ const HostelSlider = () => {
         { image: 'https://images.unsplash.com/photo-1584132967334-10e028bd69f7?q=80&w=2070&auto=format&fit=crop', name: 'Ali boys hostel', price: '19,500 pkr' },
     ];
 
-    // The maximum index we can slide to is the total number of hostels minus 4 (because we show 4 at a time)
+
     const maxIndex = hostels.length - 4;
 
     const slideNext = () => {
@@ -35,16 +35,16 @@ const HostelSlider = () => {
         <section className="professional-slider-section container">
             <h2 className="professional-slider-title">Recent Hotel Ads</h2>
             <div className="professional-slider-wrapper">
-                {/* --- Left Arrow Button --- */}
+   
                 <button onClick={slidePrev} className="pro-slider-arrow left" disabled={currentIndex === 0}>
                     &larr;
                 </button>
 
-                {/* --- The main window for the slider --- */}
+             
                 <div className="slider-window">
                     <div className="slider-track-final" style={{ transform: `translateX(-${currentIndex * 25}%)` }}>
                         {hostels.map((hostel, index) => {
-                            // The two middle cards of the visible four get the 'popped' class
+     
                              const isPopped = (index === currentIndex + 1) || (index === currentIndex + 2);
                             return (
                                 <div key={index} className={`pro-slider-card ${isPopped ? 'popped' : ''}`}>
@@ -60,7 +60,7 @@ const HostelSlider = () => {
                     </div>
                 </div>
 
-                {/* --- Right Arrow Button --- */}
+         
                 <button onClick={slideNext} className="pro-slider-arrow right" disabled={currentIndex === maxIndex}>
                     &rarr;
                 </button>

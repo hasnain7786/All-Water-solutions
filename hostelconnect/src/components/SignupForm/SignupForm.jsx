@@ -3,6 +3,8 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import './SignupForm.css';
+import hostellogo from '../../assets/images/logo hostel black 1.png'
+
 
 const SignupForm = () => {
     // The state for userType remains the same.
@@ -25,8 +27,9 @@ const SignupForm = () => {
     return (
         <div className="auth-form-container">
             <div className="auth-form">
-                <h2>Create Your Account</h2>
-                <p>Welcome! Please fill in the details to get started.</p>
+               <div className="hostellogo">
+                <img src={hostellogo} alt="" />
+               </div>
 
                 <form onSubmit={handleSubmit}>
                     {/* --- THIS IS THE NEW DROPDOWN SELECTOR --- */}
@@ -58,8 +61,21 @@ const SignupForm = () => {
                         <label htmlFor="password">Password</label>
                         <input type="password" id="password" placeholder="Create a password" value={password} onChange={(e) => setPassword(e.target.value)} required />
                     </div>
-                    
-                    <button type="submit" className="auth-button">Create Account</button>
+                    <div class="gender-selection">
+                         <label>Select Gender</label>
+                         <label>
+                            <input type="radio" name="gender" value="male" />
+                            <span class="radio-label">Male</span>
+                            </label>
+                             <label>
+                            <input type="radio" name="gender" value="female" />
+                            <span class="radio-label">Female</span>
+                             </label>
+                             </div>
+
+
+
+                    <button type="submit" className="auth-button">Sign Up</button>
                 </form>
 
                 <div className="auth-switch">

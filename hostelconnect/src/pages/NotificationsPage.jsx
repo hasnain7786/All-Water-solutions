@@ -1,8 +1,9 @@
 import React from 'react';
 
 import './NotificationsPage.css'; // We will create this CSS file next
-
-
+import avatar1 from '../assets/images/Avatar (1).png'
+import avatar2 from '../assets/images/Avatar.png'
+import crossicon from '../assets/images/svg.png'
 
 const NotificationsPage = () => {
 
@@ -10,28 +11,13 @@ const NotificationsPage = () => {
 
 const notifications = [
 
-{ id: 1, type: 'approved', message: 'Your booking request for Capital Boys Hostel has been approved.', time: '2 hours ago' },
+{ id: 1, Icon1: avatar2, message: 'Your booking request for Capital Boys Hostel has been approved.', time: '2 hours ago' },
 
-{ id: 2, type: 'rejected', message: 'Your booking request for City Center Lodge has been rejected.', time: '1 day ago' },
+{ id: 2, Icon1: avatar2, message: 'Your booking request for City Center Lodge has been rejected.', time: '1 day ago' },
 
-{ id: 3, type: 'reminder', message: 'Reminder: Your stay at Capital Boys Hostel starts in 3 days.', time: '2 days ago' },
+{ id: 3, Icon1: avatar2, message: 'Reminder: Your stay at Capital Boys Hostel starts in 3 days.', time: '2 days ago' },
 
 ];
-
-
-
-const getIconForType = (type) => {
-
-if (type === 'approved') return '✔️';
-
-if (type === 'rejected') return '❌';
-
-if (type === 'reminder') return '🔔';
-
-return 'ℹ️';
-
-}
-
 
 
 return (
@@ -52,8 +38,9 @@ notifications.map(notification => (
 
 <div key={notification.id} className={`notification-item notification-${notification.type}`}>
 
-<span className="notification-icon">{getIconForType(notification.type)}</span>
+{<img className="notification-icon" src={notification.Icon1} alt="" /> }
 
+<div className='crossiconclass'>
 <div className="notification-content">
 
 <p>{notification.message}</p>
@@ -62,6 +49,9 @@ notifications.map(notification => (
 
 </div>
 
+</div>
+
+<button className='iconclass2' ><img className="iconclass" src={crossicon} alt="" /></button>
 </div>
 
 ))

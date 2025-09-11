@@ -9,10 +9,10 @@ export const useBookings = () => {
 
 export const BookingProvider = ({ children }) => {
     const [bookingRequests, setBookingRequests] = useState([
-        { id: 1, studentName: 'Previous Student', hostelName: 'Capital Boys Hostel', date: '2024-06-25', status: 'Approved' },
+        { id: 1, studentName: 'Previous Student', hostelName: 'Capital Boys Hostel',phone:"857546486", date: '2024-06-25', status: 'Approved' },
     ]);
 
-    const addBookingRequest = (hostelName, student) => {
+    const addBookingRequest = (hostelName, student,phone) => {
         if (!student || !student.name) {
             console.error("Cannot add booking request: student information is missing.");
             alert("Error: Could not process request. You may need to log in again.");
@@ -23,6 +23,7 @@ export const BookingProvider = ({ children }) => {
             id: Date.now(),
             studentName: student.name,
             hostelName: hostelName,
+            phone:phone,
             date: new Date().toISOString().split('T')[0],
             status: 'Pending',
         };

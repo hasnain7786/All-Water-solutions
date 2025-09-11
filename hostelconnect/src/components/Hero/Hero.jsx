@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import './Hero.css';
 
-// We define our images here.
+
 const heroImages = [
     'https://images.unsplash.com/photo-1543322749-a681dce675de?q=80&w=1974&auto=format&fit=crop',
     'https://images.unsplash.com/photo-1582719508461-905c673771fd?q=80&w=1925&auto=format&fit=crop',
@@ -9,11 +9,11 @@ const heroImages = [
 ];
 
 const Hero = () => {
-    // This state remembers which image is active (starts with the first one, number 0).
+  
     const [activeImageIndex, setActiveImageIndex] = useState(0);
 
     return (
-        // The background image is set based on the active index.
+    
         <section className="hero-section" style={{ backgroundImage: `url(${heroImages[activeImageIndex]})` }}>
             <div className="hero-content container">
                 <h1 className="hero-title">

@@ -1,4 +1,3 @@
-/* src/components/HostelSlider/HostelSlider.css */
 
 .professional-slider-section {
     padding: 4rem 0;
@@ -16,7 +15,7 @@
     gap: 1.5rem;
 }
 
-/* --- Arrow Button Styles --- */
+
 .pro-slider-arrow {
     background-color: var(--primary-button-blue);
     color: var(--text-white);
@@ -30,7 +29,7 @@
     justify-content: center;
     align-items: center;
     transition: background-color 0.2s ease, transform 0.2s ease;
-    flex-shrink: 0; /* Prevents arrows from shrinking */
+    flex-shrink: 0; 
 }
 
 .pro-slider-arrow:hover:not(:disabled) {
@@ -42,27 +41,24 @@
     cursor: not-allowed;
 }
 
-/* --- Slider Window & Track --- */
+
 .slider-window {
     flex-grow: 1;
-    overflow: hidden; /* This is the key to hiding cards outside the view */
+    overflow: hidden; 
 }
 
 .slider-track-final {
     display: flex;
-    transition: transform 0.5s ease-in-out; /* The smooth sliding animation */
+    transition: transform 0.5s ease-in-out;
 }
-
-/* --- Individual Card Styling --- */
 .pro-slider-card {
-    flex: 0 0 25%; /* This ensures exactly 4 cards fit in the window */
-    box-sizing: border-box; /* Includes padding in the width calculation */
-    padding: 0 0.75rem; /* Creates space between the cards */
+    flex: 0 0 25%; 
+    box-sizing: border-box; 
+    padding: 0 0.75rem; 
     position: relative;
     transition: transform 0.5s ease-in-out, z-index 0s 0.25s;
-    height: 350px; /* Give the card a fixed height */
+    height: 350px; 
 }
-
 .pro-slider-card img {
     width: 100%;
     height: 100%;
@@ -70,17 +66,15 @@
     border-radius: 12px;
 }
 
-/* --- The "Popped Up" Effect --- */
 .pro-slider-card.popped {
     transform: scale(1.08);
     z-index: 10;
 }
 
-/* --- Card Info & Rating --- */
 .pro-card-rating {
     position: absolute;
     top: 1rem;
-    left: 1.75rem; /* Adjusted for padding */
+    left: 1.75rem;
     background-color: rgba(0,0,0,0.5);
     color: white;
     padding: 0.3rem 0.8rem;
@@ -91,7 +85,7 @@
 .pro-card-info {
     position: absolute;
     bottom: 1rem;
-    left: 1.75rem; /* Adjusted for padding */
+    left: 1.75rem; 
     right: 1.75rem;
     color: white;
     text-shadow: 1px 1px 4px rgba(0,0,0,0.7);
