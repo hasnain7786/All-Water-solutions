@@ -1,37 +1,27 @@
-
 import React from 'react';
-import { Link, Outlet } from 'react-router-dom';
-import './DashboardLayout.css'; 
-import Navbar from '../Navbar/Navbar';
+import { NavLink, Outlet } from 'react-router-dom';
+import './DashboardLayout.css';
 
-const DashboardLayout = () => {
+const SupplierDashboardLayout = () => {
     return (
-
         <div className="dashboard-layout">
-        
-
-           
             <aside className="dashboard-sidebar">
                 <div className="sidebar-header">
-                    <h3>Owner Dashboard</h3>
+                    <h3>Supplier Dashboard</h3>
                 </div>
-                <nav className="sidebar-nav a.active" >
-                    <Link to="/owner/dashboard/overview">Dashboard</Link>
-                    <Link to="/owner/dashboard/my-hostels">My Hostels</Link>
-                    <Link to="/owner/dashboard/booking-requests">Booking Requests</Link>
-                    <Link to="/owner/dashboard/profile">Profile Settings</Link>
-                    <Link to="/">Notification</Link> 
+                <nav className="sidebar-nav">
+                    <NavLink to="/supplier/dashboard/overview">Dashboard</NavLink>
+                    <NavLink to="/supplier/dashboard/my-listings">My Listings</NavLink>
+                    <NavLink to="/supplier/dashboard/booking-requests">Booking Requests</NavLink>
+                    <NavLink to="/supplier/dashboard/profile">Profile Settings</NavLink>
+                    <NavLink to="/">Back to Home</NavLink>
                 </nav>
             </aside>
-
-       
             <main className="dashboard-content">
-             
                 <Outlet />
             </main>
         </div>
-       
     );
 };
 
-export default DashboardLayout;
+export default SupplierDashboardLayout;

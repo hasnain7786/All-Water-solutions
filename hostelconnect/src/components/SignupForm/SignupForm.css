@@ -1,4 +1,4 @@
-/* src/components/SignupForm/SignupForm.css */
+
 
 .auth-form-container {
     display: flex;
@@ -39,7 +39,7 @@
     margin-bottom: 0.5rem;
 }
 
-/* Updated styles for input AND the new select */
+
 .form-group input{
      width: 100%;
     padding: 1rem;
@@ -61,14 +61,14 @@
     color: var(--text-dark);
 }
 
-/* --- This is the new style for the select dropdown --- */
+
 .form-group select {
-    appearance: none; /* Removes the default system dropdown arrow */
+    appearance: none; 
     background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
     background-repeat: no-repeat;
     background-position: right 1rem center;
     background-size: 1em;
-    padding-right: 2.5rem; /* Make space for the new arrow */
+    padding-right: 2.5rem;
 }
 
 
@@ -150,5 +150,5 @@ margin-bottom: 50px;
 .gender-selection input[type="radio"] {
   width: 20px;
   height: 20px;
-  accent-color: black; /* Modern browsers */
+  accent-color: black;
 }

@@ -1,0 +1,107 @@
+.my-listings-page {
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.page-header h2 {
+    font-size: 2rem;
+    color: var(--text-dark);
+}
+
+.add-listing-btn {
+    background-color: var(--primary-button-blue);
+    color: var(--text-white);
+    padding: 0.8rem 1.5rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+}
+
+.add-listing-btn:hover {
+    background-color: #0069d9;
+}
+
+.listings-table-container {
+    background-color: var(--text-white);
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    overflow: hidden;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse; 
+}
+
+th, td {
+    padding: 1.25rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+thead {
+    background-color: #f8f9fa; 
+}
+
+th {
+    color: var(--light-text-color);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.5px;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.status-badge {
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.8rem;
+}
+
+.status-approved {
+    background-color: #d4edda; 
+    color: #155724; 
+}
+.status-pending {
+    background-color: #fff3cd;
+    color: #856404; }
+
+.status-rejected {
+    background-color: #f8d7da;
+    color: #721c24; 
+}
+
+.action-buttons-cell button {
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-weight: 500;
+    margin-right: 0.5rem;
+}
+
+.edit-btn {
+    background-color: #e2e6ea;
+    color: #343a40;
+}
+
+.delete-btn {
+    background-color: #f8d7da;
+    color: #721c24;
+}

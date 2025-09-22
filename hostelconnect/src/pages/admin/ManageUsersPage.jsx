@@ -1,40 +1,45 @@
-/* src/pages/admin/ManageUsersPage.jsx */
-import React, { useState } from 'react';
-// We can reuse the table styles from the owner's dashboard for consistency
-import '../../pages/owner/MyHostelsPage.css'; 
+import React from 'react';
+import './ManageUsersPage.css'; // We will create this next
 
 const ManageUsersPage = () => {
-    // Dummy data for all users on the platform
-    // In a real app, this would come from a database
-    const [users, setUsers] = useState([
-        { id: 1, name: 'Aisan Javed', email: 'aisan@gmail.com', role: 'Student', status: 'Active' },
-        { id: 2, name: 'Shawwal Shabbir', email: 'shawwal@gmail.com', role: 'Student', status: 'Active' },
-        { id: 3, name: 'Usman Ishaq', email: 'usman@gmail.com', role: 'Owner', status: 'Active' },
-        { id: 4, name: 'John Doe', email: 'john.doe@owner.com', role: 'Owner', status: 'Blocked' },
-    ]);
-
-    const handleToggleBlock = (userId) => {
-        setUsers(users.map(user => {
-            if (user.id === userId) {
-                return { ...user, status: user.status === 'Active' ? 'Blocked' : 'Active' };
-            }
-            return user;
-        }));
-    };
+    // Mock data for the users table
+    const users = [
+        { id: 'USR-001', name: 'Hasnain Lakhate', email: 'hasnain@example.com', role: 'Customer', status: 'Active', joined: '2025-08-15' },
+        { id: 'USR-002', name: 'Saad Munir', email: 'saad@example.com', role: 'Customer', status: 'Active', joined: '2025-08-12' },
+        { id: 'SUP-001', name: 'AquaFast Tankers', email: 'contact@aquafast.com', role: 'Supplier', status: 'Active', joined: '2025-08-10' },
+        { id: 'SUP-002', name: 'Pindi Pure Water', email: 'support@pindipure.com', role: 'Supplier', status: 'Suspended', joined: '2025-08-05' },
+        { id: 'USR-003', name: 'Jane Doe', email: 'jane.d@example.com', role: 'Customer', status: 'Active', joined: '2025-08-01' },
+    ];
 
     return (
-        <div className="my-hostels-page"> {/* We reuse the main class name */}
+        <div className="manage-users-page">
             <div className="page-header">
                 <h2>Manage Users</h2>
             </div>
 
-            <div className="hostels-table-container">
+            <div className="users-table-card">
+                <div className="table-controls">
+                    <input type="text" placeholder="Search by name or email..." className="search-input" />
+                    <select className="filter-select">
+                        <option value="">All Roles</option>
+                        <option value="Customer">Customer</option>
+                        <option value="Supplier">Supplier</option>
+                    </select>
+                    <select className="filter-select">
+                        <option value="">All Statuses</option>
+                        <option value="Active">Active</option>
+                        <option value="Suspended">Suspended</option>
+                    </select>
+                </div>
+
                 <table>
                     <thead>
                         <tr>
-                            <th>User Name</th>
+                            <th>User ID</th>
+                            <th>Name</th>
                             <th>Email</th>
                             <th>Role</th>
+                            <th>Date Joined</th>
                             <th>Status</th>
                             <th>Actions</th>
                         </tr>
@@ -42,21 +47,19 @@ const ManageUsersPage = () => {
                     <tbody>
                         {users.map(user => (
                             <tr key={user.id}>
+                                <td>{user.id}</td>
                                 <td>{user.name}</td>
                                 <td>{user.email}</td>
                                 <td>{user.role}</td>
+                                <td>{user.joined}</td>
                                 <td>
-                                    <span className={`status-badge ${user.status === 'Active' ? 'status-approved' : 'status-rejected'}`}>
+                                    <span className={`status-badge status-${user.status.toLowerCase()}`}>
                                         {user.status}
                                     </span>
                                 </td>
                                 <td className="action-buttons-cell">
-                                    <button 
-                                        onClick={() => handleToggleBlock(user.id)}
-                                        className={user.status === 'Active' ? 'delete-btn' : 'approve-btn'}
-                                    >
-                                        {user.status === 'Active' ? 'Block' : 'Unblock'}
-                                    </button>
+                                    <button className="action-btn view-btn">View</button>
+                                    <button className="action-btn suspend-btn">Suspend</button>
                                 </td>
                             </tr>
                         ))}

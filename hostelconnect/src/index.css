@@ -1,16 +1,16 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
 
-/* These are the NEW, CORRECT colors from your design */
+
 :root {
-  --primary-dark-blue: #0A2540; /* The main dark blue for the header */
-  --primary-button-blue: #007BFF; /* The blue for the small search button */
+  --primary-dark-blue: #0A2540; 
+  --primary-button-blue: #007BFF; 
   --text-white: #FFFFFF;
   --text-dark: #333333;
-  --background-grey: #F2F2F2; /* The light grey for the page background */
+  --background-grey: #F2F2F2; 
   --border-color: #DDDDDD;
 }
 
-/* Basic Reset */
+
 * {
   margin: 0;
   padding: 0;
@@ -19,7 +19,7 @@
 
 body {
   font-family: 'Poppins', sans-serif;
-  background-color: var(--background-grey); /* Use the new light grey background */
+  background-color: var(--background-grey); 
   color: var(--text-dark);
 }
 

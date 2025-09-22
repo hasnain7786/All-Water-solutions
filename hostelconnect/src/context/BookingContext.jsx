@@ -1,4 +1,3 @@
-/* src/context/BookingContext.jsx */
 import React, { createContext, useState, useContext } from 'react';
 
 const BookingContext = createContext();
@@ -8,55 +7,36 @@ export const useBookings = () => {
 };
 
 export const BookingProvider = ({ children }) => {
+    // CORRECTED: Mock data now uses customerName and supplierName
     const [bookingRequests, setBookingRequests] = useState([
-        { id: 1, studentName: 'Previous Student', hostelName: 'Capital Boys Hostel',phone:"857546486", date: '2024-06-25', status: 'Approved' },
+        { id: 1, customerName: 'Hasnain Lakhate', supplierName: 'AquaFast Tankers', phone: "857546486", date: '2025-09-15', status: 'Approved' },
+        { id: 2, customerName: 'Saad Munir', supplierName: 'Pindi Pure Water', phone: "857546486", date: '2025-09-14', status: 'Pending' },
     ]);
 
-    const addBookingRequest = (hostelName, student,phone) => {
-        if (!student || !student.name) {
-            console.error("Cannot add booking request: student information is missing.");
-            alert("Error: Could not process request. You may need to log in again.");
-            return; 
+    // CORRECTED: Function parameters are updated
+    const addBookingRequest = (supplierName, customer, phone) => {
+        if (!customer || !customer.name) {
+            console.error("Cannot add booking request: customer information is missing.");
+            return;
         }
 
         const newRequest = {
-            id: Date.now(),
-            studentName: student.name,
-            hostelName: hostelName,
-            phone:phone,
-            date: new Date().toISOString().split('T')[0],
+            id: bookingRequests.length + 1,
+            // CORRECTED: Properties are updated
+            customerName: customer.name,
+            supplierName: supplierName,
+            phone: phone,
+            date: new Date().toLocaleDateString(),
             status: 'Pending',
         };
+
         setBookingRequests(prevRequests => [newRequest, ...prevRequests]);
-        alert('Your booking request has been sent to the hostel owner!');
+        alert('Your booking request has been sent to the supplier!');
     };
-
-    // --- THIS IS THE UPDATED PART ---
-    // This function now finds the correct request and updates its status to 'Approved'
-    const approveRequest = (id) => {
-        setBookingRequests(currentRequests =>
-            currentRequests.map(request =>
-                request.id === id ? { ...request, status: 'Approved' } : request
-            )
-        );
-    };
-
-    // This function now finds the correct request and updates its status to 'Rejected'
-    const rejectRequest = (id) => {
-        setBookingRequests(currentRequests =>
-            currentRequests.map(request =>
-                request.id === id ? { ...request, status: 'Rejected' } : request
-            )
-        );
-    };
-    // --- END OF UPDATED PART ---
-
 
     const value = {
         bookingRequests,
         addBookingRequest,
-        approveRequest,
-        rejectRequest,
     };
 
     return (

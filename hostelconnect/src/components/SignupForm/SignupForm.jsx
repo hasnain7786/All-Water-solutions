@@ -1,14 +1,13 @@
-/* src/components/SignupForm/SignupForm.jsx */
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import './SignupForm.css';
-import hostellogo from '../../assets/images/logo hostel black 1.png'
+// CHANGED: This now points to your new logo file. Make sure the name is correct.
+import logo from '../../assets/images/logo.png';
 
 
 const SignupForm = () => {
-    // The state for userType remains the same.
-    const [userType, setUserType] = useState('student'); 
+    const [userType, setUserType] = useState('customer'); 
     const [fullName, setFullName] = useState('');
     const [email, setEmail] = useState('');
     const [phone, setPhone] = useState('');
@@ -28,20 +27,21 @@ const SignupForm = () => {
         <div className="auth-form-container">
             <div className="auth-form">
                <div className="hostellogo">
-                <img src={hostellogo} alt="" />
+                {/* CHANGED: The variable name is updated to 'logo' */}
+                <img src={logo} alt="All Water Solutions Logo" />
                </div>
 
                 <form onSubmit={handleSubmit}>
-                    {/* --- THIS IS THE NEW DROPDOWN SELECTOR --- */}
+
                     <div className="form-group">
-                        <label htmlFor="userType">Are you a?</label>
+                        <label htmlFor="userType">Sign up as a:</label>
                         <select 
                             id="userType" 
                             value={userType} 
                             onChange={(e) => setUserType(e.target.value)}
                         >
-                            <option value="student">Student</option>
-                            <option value="owner">Hostel Owner</option>
+                            <option value="customer">Customer</option>
+                            <option value="owner">Company Owner</option>
                         </select>
                     </div>
 
@@ -61,19 +61,17 @@ const SignupForm = () => {
                         <label htmlFor="password">Password</label>
                         <input type="password" id="password" placeholder="Create a password" value={password} onChange={(e) => setPassword(e.target.value)} required />
                     </div>
-                    <div class="gender-selection">
+                    <div className="gender-selection">
                          <label>Select Gender</label>
                          <label>
                             <input type="radio" name="gender" value="male" />
-                            <span class="radio-label">Male</span>
+                            <span className="radio-label">Male</span>
                             </label>
                              <label>
                             <input type="radio" name="gender" value="female" />
-                            <span class="radio-label">Female</span>
+                            <span className="radio-label">Female</span>
                              </label>
-                             </div>
-
-
+                     </div>
 
                     <button type="submit" className="auth-button">Sign Up</button>
                 </form>

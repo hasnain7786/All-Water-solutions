@@ -1,0 +1,98 @@
+.professional-slider-section {
+    padding: 4rem 0;
+}
+
+.professional-slider-title {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 2rem;
+}
+
+.professional-slider-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+
+.pro-slider-arrow {
+    background-color: #007bff; /* A common primary button color */
+    color: #fff; /* A common white color */
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 1.8rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+    flex-shrink: 0; 
+}
+
+.pro-slider-arrow:hover:not(:disabled) {
+    transform: scale(1.1);
+}
+
+.pro-slider-arrow:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+
+.slider-window {
+    flex-grow: 1;
+    overflow: hidden; 
+}
+
+.slider-track-final {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+}
+
+.pro-slider-card {
+    flex: 0 0 25%; 
+    box-sizing: border-box; 
+    padding: 0 0.75rem; 
+    position: relative;
+    transition: transform 0.5s ease-in-out, z-index 0s 0.25s;
+    height: 350px;
+    text-decoration: none; /* Added to remove underline from links */
+}
+
+.pro-slider-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.pro-slider-card.popped {
+    transform: scale(1.08);
+    z-index: 10;
+}
+
+.pro-card-rating {
+    position: absolute;
+    top: 1rem;
+    left: 1.75rem;
+    background-color: rgba(0,0,0,0.5);
+    color: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+}
+
+.pro-card-info {
+    position: absolute;
+    bottom: 1rem;
+    left: 1.75rem; 
+    right: 1.75rem;
+    color: white;
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.7);
+}
+
+.pro-card-info .price {
+    font-weight: 600;
+}

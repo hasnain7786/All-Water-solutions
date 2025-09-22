@@ -1,27 +1,27 @@
 import React, { useState } from 'react';
 import './Hero.css';
 
-
+// CHANGED: Images are now related to water, pipes, and delivery
 const heroImages = [
-    'https://images.unsplash.com/photo-1543322749-a681dce675de?q=80&w=1974&auto=format&fit=crop',
-    'https://images.unsplash.com/photo-1582719508461-905c673771fd?q=80&w=1925&auto=format&fit=crop',
-    'https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?q=80&w=1949&auto=format&fit=crop'
+    'https://images.unsplash.com/photo-1559401729-23192021598f?q=80&w=1974&auto=format=fit=crop',
+    'https://images.unsplash.com/photo-1627933932442-993d7e365856?q=80&w=2070&auto=format&fit=crop',
+    'https://images.unsplash.com/photo-1542900389-1374421315b8?q=80&w=2070&auto=format&fit=crop'
 ];
 
 const Hero = () => {
-  
     const [activeImageIndex, setActiveImageIndex] = useState(0);
 
     return (
-    
         <section className="hero-section" style={{ backgroundImage: `url(${heroImages[activeImageIndex]})` }}>
             <div className="hero-content container">
+                {/* CHANGED: Title updated for the new theme */}
                 <h1 className="hero-title">
-                    Explore Your Hostel <br /> to Stay
+                    Reliable Water Solutions, <br /> Delivered to Your Door.
                 </h1>
                 <div className="hero-description-box">
-                    <p>We have a variety of the best hostels listing for those of you who need it.</p>
-                    <p>We assists you in reserving a room, we do not handle any payments.</p>
+                    {/* CHANGED: Description updated */}
+                    <p>Book water tankers, find suppliers, and shop for purification products, all in one place.</p>
+                    <p>Fast, convenient, and transparent service for all your water needs.</p>
                     <div className="pager-dots">
                         {heroImages.map((_, index) => (
                             <span

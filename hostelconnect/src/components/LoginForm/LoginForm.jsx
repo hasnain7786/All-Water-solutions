@@ -1,38 +1,27 @@
-/* src/components/LoginForm/LoginForm.jsx */
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
-// We continue to reuse the same CSS file from the signup form.
 import '../SignupForm/SignupForm.css'; 
-import hostellogo from '../../assets/images/logo hostel black 1.png'
-
+// CHANGED: This now points to your new logo file. Make sure the name is correct.
+import logo from '../../assets/images/logo.png';
 
 const LoginForm = () => {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
-    // We add a new state for the user's role, just like in the signup form.
-    const [userType, setUserType] = useState('student');
-
+    const [userType, setUserType] = useState('customer'); 
     const { login } = useAuth();
     const navigate = useNavigate();
 
     const handleSubmit = (event) => {
         event.preventDefault(); 
-        
-        // We now pass the selected role to our login function
         login(email, password, userType);
-        
         alert('Login successful!');
         
-        // --- THIS IS THE NEW LOGIC FOR REDIRECTION ---
-        if (userType === 'student') {
-            // If the user is a student, go to the homepage
+        if (userType === 'customer') {
             navigate('/');
         } else if (userType === 'owner') {
-            // If the user is an owner, go to their dashboard
-            navigate('/owner/dashboard/overview');
+            navigate('/supplier/dashboard/overview');
         } else if (userType === 'admin') {
-            // If the user is an owner, go to their dashboard
             navigate('/admin/dashboard/overview');
         }
     };
@@ -41,11 +30,10 @@ const LoginForm = () => {
         <div className="auth-form-container">
             <div className="auth-form">
                 <div className="hostellogo">
-                <img  src={hostellogo} alt="" />
+                {/* CHANGED: The variable name is updated to 'logo' */}
+                <img  src={logo} alt="All Water Solutions Logo" />
                 </div>
                 
-             
-
                 <form onSubmit={handleSubmit}>
                     <div className="form-group">
                         <label htmlFor="email">Email Address</label>
@@ -57,16 +45,15 @@ const LoginForm = () => {
                     </div>
                     
                     <div className="form-group">
-                        <label htmlFor="userTypeLogin">Are you a?</label>
+                        <label htmlFor="userTypeLogin">Login as a:</label>
                         <select 
                             id="userTypeLogin" 
                             value={userType} 
                             onChange={(e) => setUserType(e.target.value)}
                         >
-                            <option value="student">Student</option>
-                            <option value="owner">Hostel Owner</option>
+                            <option value="customer">Customer</option>
+                            <option value="owner">Company Owner</option>
                             <option value="admin">Admin</option>
-
                         </select>
                     </div>
 

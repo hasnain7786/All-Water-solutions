@@ -1,0 +1,95 @@
+/* Import Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+/* --- Base Styles --- */
+:root {
+  --admin-bg-color: #f0f2f5;
+  --admin-card-bg-color: #ffffff;
+  --admin-text-primary: #1f2937;
+  --admin-text-secondary: #6b7280;
+  --admin-border-color: #e5e7eb;
+  --admin-font-family: 'Poppins', sans-serif;
+  --admin-border-radius: 12px;
+  --admin-box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+}
+
+/* Changed from .admin-dashboard-container to be specific to this page */
+.admin-overview-page {
+  font-family: var(--admin-font-family);
+  background-color: var(--admin-bg-color);
+  padding: 24px;
+  color: var(--admin-text-primary);
+  display: grid;
+  gap: 24px;
+}
+
+.admin-dashboard-card {
+  background-color: var(--admin-card-bg-color);
+  border-radius: var(--admin-border-radius);
+  box-shadow: var(--admin-box-shadow);
+  padding: 24px;
+}
+
+.admin-card-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0 0 24px 0;
+}
+
+/* --- Stats Overview Card --- */
+.admin-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.admin-stat-item .admin-label {
+  font-size: 0.875rem;
+  color: var(--admin-text-secondary);
+  margin-bottom: 8px;
+  display: block;
+}
+
+.admin-stat-item .admin-value-text {
+  font-size: 1.125rem;
+  color: var(--admin-text-secondary);
+}
+
+.admin-stat-item .admin-value {
+  font-weight: 700;
+  font-size: 1.25rem;
+  margin-left: 8px;
+  color: var(--admin-text-primary);
+}
+
+.admin-stat-item .admin-value.registered { color: #3b82f6; }
+.admin-stat-item .admin-value.pending { color: #f59e0b; }
+.admin-stat-item .admin-value.blocked { color: #ef4444; }
+
+
+/* --- List per Month Card --- */
+.admin-listing-list .admin-list-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  font-size: 1rem;
+  border-bottom: 1px solid var(--admin-border-color);
+}
+
+.admin-listing-list .admin-list-item:first-child {
+    padding-top: 0;
+}
+
+.admin-listing-list .admin-list-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.admin-listing-list .admin-month {
+  color: var(--admin-text-secondary);
+}
+
+.admin-listing-list .admin-count {
+  font-weight: 600;
+  color: var(--admin-text-primary);
+}

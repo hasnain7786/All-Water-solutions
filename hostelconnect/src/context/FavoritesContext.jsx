@@ -1,4 +1,4 @@
-/* src/context/FavoritesContext.jsx */
+
 import React, { createContext, useState, useContext } from 'react';
 
 const FavoritesContext = createContext();
@@ -15,10 +15,10 @@ export const FavoritesProvider = ({ children }) => {
             const isFavorited = prevFavorites.some(fav => fav.id === hostel.id);
 
             if (isFavorited) {
-                // If it is, remove it from the list (NO ALERT)
+
                 return prevFavorites.filter(fav => fav.id !== hostel.id);
             } else {
-                // If it's not in the list, add it (NO ALERT)
+
                 return [...prevFavorites, hostel];
             }
         });

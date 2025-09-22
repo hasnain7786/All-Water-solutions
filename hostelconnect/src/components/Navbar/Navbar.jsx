@@ -1,19 +1,21 @@
-
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
+import { useCart } from '../../context/CartContext';
 import './Navbar.css';
-import logo from '../../assets/images/MAIN LOGO.png';
-import home_logo from '../../assets/images/Vector.png';
-import notification_logo from '../../assets/images/Group.png';
-import booking_logo from '../../assets/images/Vector (1).png';
-import filter_logo from '../../assets/images/Vector (2).png'
-import userlogo from '../../assets/images/Vector (3).png'
+// CHANGED: This now points to your new logo file. Make sure the name matches!
+import logo from '../../assets/images/logo.png';
 
+// REMOVED: The old icon image imports are gone to prevent errors.
+
+const CartIcon = () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>;
 
 const Navbar = () => {
     const [isDropdownOpen, setIsDropdownOpen] = useState(false);
     const { currentUser, logout } = useAuth();
+    const { cartItems } = useCart();
+
+    const itemCount = cartItems.reduce((total, item) => total + item.quantity, 0);
 
     const toggleDropdown = () => setIsDropdownOpen(!isDropdownOpen);
     const handleLogout = () => {
@@ -29,41 +31,43 @@ const Navbar = () => {
 
     const getDashboardLink = () => {
         if (!currentUser) return "/";
-        if (currentUser.role === 'owner') return "/owner/dashboard/overview";
+        if (currentUser.role === 'owner') return "/supplier/dashboard/overview"; 
         if (currentUser.role === 'admin') return "/admin/dashboard/manage-users";
-        return "/student/dashboard/my-bookings"; 
+        return "/customer/dashboard/my-bookings"; 
     };
 
     const getProfileLink = () => {
         if (!currentUser) return "/";
-        if (currentUser.role === 'owner') return "/owner/dashboard/profile";
-        return "/student/dashboard/profile";
+        if (currentUser.role === 'owner') return "/supplier/dashboard/profile";
+        return "/customer/dashboard/profile";
     };
 
     return (
         <header className="main-header">
             <div className="top-bar">
-                <Link to="/" className='logo-container' ><img src={logo} alt="" /></Link>
+                <Link to="/" className='logo-container' ><img src={logo} alt="All Water Solutions Logo" /></Link>
                 <nav className="main-nav">
-                    <Link to="/" className="nav-link">
-                        <img className="nav-icon" src={home_logo} alt="" /> Home
-                    </Link>
+                    {/* The small icon <img> tags have been removed */}
+                    <Link to="/" className="nav-link">Home</Link>
 
-                    {currentUser && currentUser.role === 'student' && (
+                    {currentUser && currentUser.role === 'customer' && (
                         <>
-                            <Link to="/notifications" className="nav-link">
-                               <img className="nav-icon" src={notification_logo} alt="" /> Notification
-                            </Link>
-
-                            <Link to="/student/dashboard/my-bookings" className="nav-link">
-                                <img className="nav-icon" src={booking_logo} alt="" /> My Bookings
-                            </Link>
+                            <Link to="/notifications" className="nav-link">Notification</Link>
+                            <Link to="/customer/dashboard/my-bookings" className="nav-link">My Bookings</Link>
                         </>
                     )}
+
+                    <Link to="/marketplace" className="nav-link">Marketplace</Link>
+                    <Link to="/cart" className="nav-link cart-link">
+                        <div className="cart-icon-wrapper">
+                            <CartIcon />
+                            {itemCount > 0 && <span className="cart-badge">{itemCount}</span>}
+                        </div>
+                    </Link>
                 </nav>
                 <div className="action-buttons">
-                    {(!currentUser || currentUser.role !== 'student') && (
-                         <Link to="/list-your-hostel" className="list-hostel-btn">List Your Hostel</Link>
+                    {(!currentUser || currentUser.role !== 'customer') && (
+                         <Link to="/list-your-service" className="list-hostel-btn">List Your Service</Link>
                     )}
                    
                     <div className="hamburger-menu">
@@ -78,8 +82,8 @@ const Navbar = () => {
                                     </>
                                 ) : (
                                     <>
-                                        <Link to="/login" onClick={() => setIsDropdownOpen(false)}> <img className='userlogoclass' src={userlogo} alt="" />   Login</Link>
-                                        <Link to="/signup" onClick={() => setIsDropdownOpen(false)}> <img className='userlogoclass' src={userlogo} alt="" />  Sign Up</Link>
+                                        <Link to="/login" onClick={() => setIsDropdownOpen(false)}>Login</Link>
+                                        <Link to="/signup" onClick={() => setIsDropdownOpen(false)}>Sign Up</Link>
                                     </>
                                 )}
                             </div>
@@ -87,12 +91,13 @@ const Navbar = () => {
                     </div>
                 </div>
             </div>
+            {/* The bottom bar can stay as is, or you can remove it if you don't need the search there */}
             <div className="bottom-bar ">
                 <div className="search-container">
-                    <div className="search-field"><span className="search-icon">📍</span><input type="text" placeholder="Search City" /></div>
-                    <div className="search-field"><span className="search-icon">🏨</span><input type="text" placeholder="Search Hostel" /></div>
+                    <div className="search-field"><span className="search-icon">📍</span><input type="text" placeholder="Search Location" /></div>
+                    <div className="search-field"><span className="search-icon">💧</span><input type="text" placeholder="Search Supplier" /></div>
                 </div>
-                <Link to="/search" className="filter-btn-link"><button className="filter-btn"> <img className="nav-icon2" src={filter_logo} alt="" /> </button></Link>
+                <Link to="/search" className="filter-btn-link"><button className="filter-btn">Filter</button></Link>
             </div>
         </header>
     );
